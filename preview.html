@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Violation Report Preview - GDA Abbottabad</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="assets/gda_logo_p.png" alt="GDA Galiyat Development Authority Abbottabad">
+            </div>
+            <div class="header-title">
+                <h1>REPORT PREVIEW</h1>
+                <p>Galiyat Development Authority Abbottabad</p>
+            </div>
+            <button id="lang-toggle" class="lang-toggle">EN | اردو</button>
+        </div>
+    </div>
+
+    <div class="preview-controls">
+        <button id="btn-pdf" class="btn btn-primary">Download PDF</button>
+        <button id="btn-print" class="btn btn-secondary">Print</button>
+        <button id="btn-back" class="btn btn-tertiary">Back to Admin</button>
+    </div>
+
+    <div id="preview-document" class="a4-document">
+        <div class="loading">Loading report...</div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/language.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="js/preview.js"></script>
+</body>
+</html>

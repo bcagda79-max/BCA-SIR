@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDA BCA Violation Report System - Galiyat Development Authority Abbottabad</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="assets/gda_logo_p.png" alt="GDA Galiyat Development Authority Abbottabad">
+            </div>
+            <div class="header-title">
+                <h1>SITE INSPECTION SYSTEM</h1>
+                <p>Galiyat Development Authority Abbottabad</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="language-selector-container">
+        <div class="language-selector-card">
+            <h2 id="title">BCA Violation Report System</h2>
+            <p id="subtitle">Select your language / اپنی زبان منتخب کریں</p>
+            
+            <div class="language-buttons">
+                <button class="lang-btn" id="english-btn" data-lang="en">
+                    <span class="lang-icon">🇬🇧</span>
+                    <span class="lang-name">English</span>
+                </button>
+                <button class="lang-btn" id="urdu-btn" data-lang="ur">
+                    <span class="lang-icon">🇵🇰</span>
+                    <span class="lang-name">اردو</span>
+                </button>
+            </div>
+            
+            <div class="language-info">
+                <p id="language-info-text">Click the button above to continue / آگے بڑھنے کے لیے اوپر کا بٹن دبائیں</p>
+                <p style="margin-top: 20px; font-size: 11px; color: #9ca3af;">
+                    <a id="admin-access-link" href="admin-login.html" style="color: inherit; text-decoration: none; border-bottom: 1px dashed;">Admin Access</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script>
+        const adminAccessLink = document.getElementById('admin-access-link');
+        if (adminAccessLink) {
+            adminAccessLink.href = getPreferredLoginRoute();
+        }
+
+        document.getElementById('english-btn').addEventListener('click', () => {
+            localStorage.setItem('selectedLanguage', 'en');
+            window.location.href = getPreferredFormRoute();
+        });
+
+        document.getElementById('urdu-btn').addEventListener('click', () => {
+            localStorage.setItem('selectedLanguage', 'ur');
+            window.location.href = getPreferredFormRoute();
+        });
+    </script>
+</body>
+</html>

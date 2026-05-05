@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GDA Abbottabad</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="assets/gda_logo_p.png" alt="GDA Galiyat Development Authority Abbottabad">
+            </div>
+            <div class="header-title">
+                <h1>ADMIN DASHBOARD</h1>
+                <p>Galiyat Development Authority Abbottabad</p>
+            </div>
+            <button id="lang-toggle" class="lang-toggle">EN | اردو</button>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <div class="admin-controls">
+            <div class="control-group">
+                <label for="filter-sort" id="label-filter-sort">Sort By:</label>
+                <select id="filter-sort" class="filter-select">
+                    <option value="latest">Latest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="search-reports" id="label-search">Search by File No / Owner Name:</label>
+                <input type="text" id="search-reports" placeholder="Type to search..." class="search-input">
+            </div>
+
+            <button id="btn-refresh" class="btn btn-secondary">Refresh</button>
+            <button id="btn-new-report" class="btn btn-primary">New Report</button>
+            <button id="btn-logout" class="btn btn-tertiary">Logout</button>
+        </div>
+
+        <div id="reports-container" class="reports-container">
+            <div class="loading">Loading reports...</div>
+        </div>
+
+        <div id="admin-status" class="admin-status"></div>
+    </div>
+
+    <script src="js/config.js?v=20260505"></script>
+    <script src="js/language.js?v=20260505"></script>
+    <script src="js/admin-auth.js?v=20260505"></script>
+    <script src="js/admin.js?v=20260505"></script>
+</body>
+</html>

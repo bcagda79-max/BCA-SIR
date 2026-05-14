@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BCA Violation Report - GDA Abbottabad</title>
+    <title>Site Inspection team - GDA Abbottabad</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
                 <img src="assets/gda_logo_p.png" alt="GDA Galiyat Development Authority Abbottabad">
             </div>
             <div class="header-title">
-                <h1>BCA VIOLATION REPORT</h1>
+                <h1>SITE INSPECTION SYSTEM</h1>
                 <p>Galiyat Development Authority Abbottabad</p>
             </div>
             <button id="lang-toggle" class="lang-toggle">EN | اردو</button>
@@ -47,11 +47,11 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="latitude" id="label-latitude">Latitude</label>
-                        <input type="number" id="latitude" name="latitude" step="0.000001" required>
+                        <input type="number" id="latitude" name="latitude" step="any" required>
                     </div>
                     <div class="form-group">
                         <label for="longitude" id="label-longitude">Longitude</label>
-                        <input type="number" id="longitude" name="longitude" step="0.000001" required>
+                        <input type="number" id="longitude" name="longitude" step="any" required>
                     </div>
                 </div>
 
@@ -137,18 +137,13 @@
                 <h2 id="section-work">III. Detail of Work</h2>
 
                 <div class="form-group">
-                    <label for="work-detail-1" id="label-work-1">Work Detail 1</label>
+                    <label for="work-detail-1" id="label-work">Work Detail 1 </label>
                     <textarea id="work-detail-1" name="workDetail1" rows="3" required></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="work-detail-2" id="label-work-2">Work Detail 2</label>
-                    <textarea id="work-detail-2" name="workDetail2" rows="3" required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="work-detail-3" id="label-work-3">Work Detail 3</label>
-                    <textarea id="work-detail-3" name="workDetail3" rows="3" required></textarea>
+                    <label for="work-detail" id="label-work">Work Detail</label>
+                    <textarea id="work-detail" name="workDetail2" rows="3" required></textarea>
                 </div>
             </div>
 
@@ -158,43 +153,33 @@
 
                 <div class="form-group">
                     <label for="remark-1" id="label-remark-1">Remark 1</label>
-                    <textarea id="remark-1" name="remark1" rows="3" required></textarea>
+                    <textarea id="remark-1" name="remark" rows="3" required></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="remark-2" id="label-remark-2">Remark 2</label>
-                    <textarea id="remark-2" name="remark2" rows="3" required></textarea>
+                    <label for="remark-2" id="label-remark-Details">Remark Details</label>
+                    <textarea id="remark-2" name="remarkDetails" rows="3" required></textarea>
                 </div>
-
-                <div class="form-group">
-                    <label for="remark-3" id="label-remark-3">Remark 3</label>
-                    <textarea id="remark-3" name="remark3" rows="3" required></textarea>
-                </div>
-            </div>
 
             <!-- Section V: Additional Information -->
             <div class="form-section">
                 <h2 id="section-additional">V. Additional Information</h2>
+                <div></div>
 
                 <div class="form-group">
-                    <label for="additional-info-1" id="label-info-1">Additional Information 1</label>
+                    <label for="additional-info-1" id="label-info-1">Additional Information 1 </label>
                     <textarea id="additional-info-1" name="additionalInfo1" rows="3" required></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="additional-info-2" id="label-info-2">Additional Information 2</label>
-                    <textarea id="additional-info-2" name="additionalInfo2" rows="3" required></textarea>
+                    <label for="additional-info-2" id="label-additional-Details">Additional Details</label>
+                    <textarea id="additional-info-2" name="additionalDetails" rows="3" required></textarea>
                 </div>
-
-                <div class="form-group">
-                    <label for="additional-info-3" id="label-info-3">Additional Information 3</label>
-                    <textarea id="additional-info-3" name="additionalInfo3" rows="3" required></textarea>
-                </div>
-            </div>
 
             <!-- Final Fields -->
             <div class="form-section">
                 <h2 id="section-final">VI. Final Details</h2>
+                <div></div>
 
                 <div class="form-row">
                     <div class="form-group">
@@ -221,5 +206,8 @@
     <script src="js/config.js"></script>
     <script src="js/language.js"></script>
     <script src="js/form.js"></script>
+    <script>
+</script>
+</script>
 </body>
 </html>

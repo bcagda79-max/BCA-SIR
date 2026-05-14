@@ -151,11 +151,46 @@ const supabase = new SupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY);
  */
 const Database = {
     /**
+     * Generate the next sequential diary number
+     */
+    async getNextDiaryNo() {
+        try {
+            // Fetch the latest entry ordered by creation date
+            const last = await supabase.select(TABLE_NAME, {
+                select: 'diary_no',
+                order: 'created_at.desc',
+                limit: 1
+            });
+
+            let next = 1;
+
+            if (last && last[0] && last[0].diary_no) {
+                // Extract number from last diary number
+                const parts = last[0].diary_no.split('-');
+                const num = parseInt(parts[1] || "0");
+                next = num + 1;
+            }
+
+            return `GDA-${String(next).padStart(6, '0')}`;
+
+        } catch (err) {
+            console.error("Diary generation error:", err);
+            // Fallback if something goes wrong
+            return `GDA-${Date.now()}`;
+        }
+    },
+
+    /**
      * Save inspection report
      */
     async saveReport(data) {
         try {
+            // Generate sequential diary number
+            const diaryNo = await this.getNextDiaryNo();
+
+            // Insert the report into the table
             const result = await supabase.insert(TABLE_NAME, {
+                diary_no: diaryNo, // save receipt number
                 file_plot_no: data.filePlotNo,
                 owner_name: data.ownerName,
                 location: data.location,
@@ -181,7 +216,13 @@ const Database = {
                 status: 'pending',
                 created_at: new Date().toISOString()
             });
-            return result;
+
+            // Return the result with diary number for the receipt
+            return {
+                ...(result?.[0] || result),
+                diaryNo
+            };
+
         } catch (error) {
             console.error('Error saving report:', error);
             throw error;

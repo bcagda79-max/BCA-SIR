@@ -176,7 +176,7 @@ class AdminDashboard {
         `;
         reportInfo.appendChild(fileField);
 
-        // Owner Name
+                // Owner Name
         const ownerField = document.createElement('div');
         ownerField.className = 'report-field';
         ownerField.innerHTML = `
@@ -184,6 +184,15 @@ class AdminDashboard {
             <span class="report-value">${report.owner_name || '-'}</span>
         `;
         reportInfo.appendChild(ownerField);
+
+        // Diary Number
+        const diaryField = document.createElement('div');
+        diaryField.className = 'report-field';
+        diaryField.innerHTML = `
+            <span class="report-label">Diary No</span>
+            <span class="report-value">${report.diary_no || '-'}</span>
+        `;
+        reportInfo.appendChild(diaryField);
 
         // Location
         const locationField = document.createElement('div');
@@ -215,8 +224,7 @@ class AdminDashboard {
         viewBtn.className = 'btn-view';
         viewBtn.textContent = 'View Report';
         viewBtn.addEventListener('click', () => {
-            window.location.href = `preview.html?id=${report.id}`;
-        });
+window.location.href = `preview.html?id=${report.id}&diary_no=${report.diary_no}`;        });
         actions.appendChild(viewBtn);
 
         const deleteBtn = document.createElement('button');

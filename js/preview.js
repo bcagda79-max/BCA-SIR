@@ -12,6 +12,7 @@ class ReportPreview {
         
         this.reportData = null;
         this.reportId = this.getReportIdFromUrl();
+        this.diaryNo = this.getDiaryNoFromUrl();
 
         this.init();
     }
@@ -51,7 +52,13 @@ class ReportPreview {
     getReportIdFromUrl() {
         const params = new URLSearchParams(window.location.search);
         return params.get('id');
-    }
+    }/**
+ * Get diary number from URL
+ */
+getDiaryNoFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('diary_no');
+}
 
     /**
      * Load report from database
@@ -60,7 +67,16 @@ class ReportPreview {
         this.previewDoc.innerHTML = '<div class="loading">Loading report...</div>';
         
         this.reportData = await Database.getReportById(this.reportId);
-        
+        // VERIFY REPORT
+if (this.reportData.diary_no !== this.diaryNo) {
+
+    alert("Verification Failed! Wrong Diary Number.");
+
+} else {
+
+    console.log("Report Verified Successfully");
+
+}
         if (!this.reportData) {
             throw new Error('Report not found');
         }
@@ -95,14 +111,21 @@ class ReportPreview {
                 <div class="document-header official-header">
                     <div class="document-heading-row official-heading-row">
                         <img class="document-logo" src="assets/gda_logo_p.png" alt="GDA Logo" crossorigin="anonymous">
-                        <h1 class="document-title">BCA VIOLATION REPORT</h1>
+                        <h1 class="document-title">Site inspction Team </h1>
                     </div>
                     <div class="document-subtitle official-subtitle">Galiyat Development Authority Abbottabad</div>
                     <div class="document-meta-row">
-                        <span><strong>File / Plot No:</strong> ${data.file_plot_no || '-'}</span>
-                        <span><strong>Date:</strong> ${formatDate(data.date || data.created_at)}</span>
-                    </div>
-                </div>
+    <span><strong>File / Plot No:</strong> ${data.file_plot_no || '-'}</span>
+    <span><strong>Date:</strong> ${formatDate(data.date || data.created_at)}</span>
+</div>
+
+<div class="official-stamp">
+    <img src="gda-stamp.png" class="stamp-image">
+
+    <div class="stamp-diary">
+        Diary No: ${data.diary_no || '-'}
+    </div>
+</div>
 
                 <!-- General Information -->
                 <div class="document-section">
@@ -178,13 +201,10 @@ class ReportPreview {
                         <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.work_detail_1 || '-'}</div>
                     </div>
                     <div class="document-field">
-                        <div class="document-label">Work Detail 2</div>
+                        <div class="document-label">Work Details</div>
                         <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.work_detail_2 || '-'}</div>
                     </div>
-                    <div class="document-field">
-                        <div class="document-label">Work Detail 3</div>
-                        <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.work_detail_3 || '-'}</div>
-                    </div>
+
                 </div>
 
                 <!-- Remarks / Violations -->
@@ -195,13 +215,10 @@ class ReportPreview {
                         <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.remark_1 || '-'}</div>
                     </div>
                     <div class="document-field">
-                        <div class="document-label">Remark 2</div>
+                        <div class="document-label">Remark Details</div>
                         <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.remark_2 || '-'}</div>
                     </div>
-                    <div class="document-field">
-                        <div class="document-label">Remark 3</div>
-                        <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.remark_3 || '-'}</div>
-                    </div>
+
                 </div>
 
                 <!-- Additional Information -->
@@ -212,12 +229,8 @@ class ReportPreview {
                         <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.additional_info_1 || '-'}</div>
                     </div>
                     <div class="document-field">
-                        <div class="document-label">Additional Information 2</div>
+                        <div class="document-label">Additional Details</div>
                         <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.additional_info_2 || '-'}</div>
-                    </div>
-                    <div class="document-field">
-                        <div class="document-label">Additional Information 3</div>
-                        <div class="document-value" style="min-height: auto; white-space: pre-wrap;">${data.additional_info_3 || '-'}</div>
                     </div>
                 </div>
 

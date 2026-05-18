@@ -9,9 +9,9 @@ Your BCA Violation Report system has been upgraded to a **professional-grade app
 ## 🎨 Branding & Visual Updates
 
 ### Before ❌
-- Plain white header
-- Generic blue colors
-- No organization branding
+- Plain white header.
+- Generic blue colors.
+- No organization branding.
 
 ### After ✅
 - Professional gradient header with GDA logo
